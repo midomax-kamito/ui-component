@@ -98,11 +98,11 @@ const NumberInput = React.forwardRef<HTMLInputElement, InputNumberProps>(
           disabled={disabled}
           className={cn(
             'peer flex flex-row gap-2 w-full h-full bg-inherit',
-            'p-0 m-0 border-none border-0 outline-none outline-0',
-            ' [&_.rc-input-number-suffix]:flex-shrink-0 [&_.rc-input-number-suffix]:w-auto [&_.rc-input-number-suffix]:flex [&_.rc-input-number-suffix]:items-center [&_.rc-input-number-suffix]:justify-center',
+            'p-0 m-0 border-none border-0 outline-hidden outline-0',
+            ' [&_.rc-input-number-suffix]:shrink-0 [&_.rc-input-number-suffix]:w-auto [&_.rc-input-number-suffix]:flex [&_.rc-input-number-suffix]:items-center [&_.rc-input-number-suffix]:justify-center',
             '[&_.rc-input-number]:w-full  [&_.rc-input-number]:flex-1 [&_.rc-input-number]:min-w-0 [&_.rc-input-number]:flex [&_.rc-input-number]:items-center',
             '[&_input]:w-full [&_input]:bg-inherit [&_input]:text-gray-700 [&_input]:text-sm [&_input]:leading-[21px] [&_input]:outline-0',
-            '[&_input]:focus-visible:border-none [&_input]:focus-visible:border-0 [&_input]:focus-visible:outline-none [&_input]:focus-visible:outline-0',
+            'focus-visible:[&_input]:border-none focus-visible:[&_input]:border-0 focus-visible:[&_input]:outline-hidden focus-visible:[&_input]:outline-0',
             '[&_input]:placeholder:text-sm [&_input]:placeholder:leading-[21px] [&_input]:placeholder:text-gray-500',
             '[&_.rc-input-number-input-wrap]:flex-1',
             className,

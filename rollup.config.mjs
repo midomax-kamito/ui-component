@@ -1,11 +1,10 @@
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
-import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import dts from 'rollup-plugin-dts';
 import postcss from 'rollup-plugin-postcss';
-import tailwindcss from 'tailwindcss';
+import tailwindcss from '@tailwindcss/postcss';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -61,8 +60,9 @@ export default [
       }),
       postcss({
         plugins: [
-          autoprefixer(),
-          tailwindcss(),
+          // `base` anchors v4 content-detection to the repo root; without it the
+          // rollup/postcss context gives Tailwind no source dir and it emits almost nothing.
+          tailwindcss({ base: process.cwd() }),
           cssnano({
             preset: ['default', {
               discardComments: { removeAll: true },

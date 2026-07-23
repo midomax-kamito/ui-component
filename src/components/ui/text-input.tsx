@@ -92,7 +92,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       >
         <input
           type={type === 'search' ? 'text' : type}
-          className="w-full h-full inline-block bg-transparent outline-none peer placeholder:text-gray-500 disabled:placeholder:text-gray-400 text-gray-800 focus:text-gray-800 disabled:text-gray-400 disabled:!ring-0 disabled:ring-transparent disabled:focus:ring-0 disabled:hover:!ring-0"
+          className="w-full h-full inline-block bg-transparent outline-hidden peer placeholder:text-gray-500 disabled:placeholder:text-gray-400 text-gray-800 focus:text-gray-800 disabled:text-gray-400 disabled:ring-0! disabled:ring-transparent disabled:focus:ring-0 disabled:hover:ring-0!"
           placeholder={placeholder}
           onKeyPress={handleKeyPress}
           ref={inputRef}
@@ -102,8 +102,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {prefix && (
           <div
             className={clsx(
-              'flex flex-none -order-1 text-gray-500 peer-hover:text-gray-500 peer-[:not(:placeholder-shown)]:text-gray-800',
-              { '!text-gray-400': props.disabled },
+              'flex flex-none -order-1 text-gray-500 peer-hover:text-gray-500 peer-not-placeholder-shown:text-gray-800',
+              { 'text-gray-400!': props.disabled },
             )}
           >
             {prefix}
@@ -120,8 +120,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {suffix && (
           <div
             className={clsx(
-              'flex flex-none peer-hover:text-gray-500 peer-[:placeholder-shown]:hidden peer-disabled-[not(:placeholder-shown)]:hidden',
-              { '!text-gray-400': props.disabled },
+              'flex flex-none peer-hover:text-gray-500 peer-placeholder-shown:hidden peer-disabled-[not(:placeholder-shown)]:hidden',
+              { 'text-gray-400!': props.disabled },
             )}
           >
             {suffix}

@@ -11,7 +11,7 @@ const comboboxVariants = cva(
   clsx(
     'group rounded-lg px-4 py-2 text-sm leading-[21px] flex items-center gap-2 justify-between text-gray-500 bg-white ',
     'hover:ring-2 hover:ring-primary-300 hover:bg-white active:ring-2 active:ring-primary-300 active:bg-white',
-    'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 relative hover:z-[2]',
+    'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 relative hover:z-2',
     'disabled:cursor-not-allowed disabled:ring-0',
   ),
   {
@@ -199,7 +199,7 @@ const MultipleSelectGroup = React.forwardRef<
             sideOffset={sideOffset}
             align={align}
             alignOffset={alignOffset ?? 0}
-            className="bg-white border border-gray-100 shadow-c5 w-[var(--radix-popper-anchor-width)]"
+            className="bg-white border border-gray-100 shadow-c5 w-(--radix-popper-anchor-width)"
             onEscapeKeyDown={() => setOpen(false)}
           >
             <Command className="gap-2" shouldFilter={false}>
@@ -268,7 +268,7 @@ const MultipleSelectGroup = React.forwardRef<
                     alt="avatar"
                     width={26}
                     height={26}
-                    className="rounded-full flex-shrink-0"
+                    className="rounded-full shrink-0"
                   />
                   <div className="flex flex-col flex-1 w-4/5">
                     <span

@@ -7,9 +7,9 @@ import { cn } from "../../lib";
 
 const checkboxVariants = cva(
     clsx(
-        "group shrink-0 rounded border border-gray-200 bg-gray-50 hover:border-primary-200 text-white",
-        "data-[state=indeterminate]:!bg-primary-500 data-[state=indeterminate]:text-white",
-        "data-[state=checked]:!bg-primary-500 data-[state=checked]:text-white",
+        "group shrink-0 rounded-sm border border-gray-200 bg-gray-50 hover:border-primary-200 text-white",
+        "data-[state=indeterminate]:bg-primary-500! data-[state=indeterminate]:text-white",
+        "data-[state=checked]:bg-primary-500! data-[state=checked]:text-white",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "transition-all duration-300 ease-in-out"
     ),

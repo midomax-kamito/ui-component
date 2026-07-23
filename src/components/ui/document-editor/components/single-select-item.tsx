@@ -54,7 +54,7 @@ const SingleSelectItem = ({
 
   if (state.mode === 'update' && state.itemKey! === item.value!) {
     return (
-      <CommandItem value={item.value} className="w-full hover:!bg-white p-0">
+      <CommandItem value={item.value} className="w-full hover:bg-white! p-0">
         <InputAction
           action="update"
           form={form}
@@ -99,12 +99,12 @@ const SingleSelectItem = ({
               setIsOpenPopover(true);
             }}
           >
-            <div className="flex items-center justify-center flex-shrink-0 w-5 h-5 rounded-md cursor-pointer hover:bg-gray-200">
+            <div className="flex items-center justify-center shrink-0 w-5 h-5 rounded-md cursor-pointer hover:bg-gray-200">
               <DotsThreeVertical className="text-current" size={20} />
             </div>
           </PopoverTrigger>
           <PopoverContent
-            className="max-w-[132px] p-2 z-[101]"
+            className="max-w-[132px] p-2 z-101"
             align="center"
             side="left"
           >
@@ -118,7 +118,7 @@ const SingleSelectItem = ({
               }}
             >
               <PencilSimple
-                className="flex-shrink-0 text-current"
+                className="shrink-0 text-current"
                 size={20}
                 weight="regular"
               />
@@ -138,7 +138,7 @@ const SingleSelectItem = ({
               }}
             >
               <Trash
-                className="flex-shrink-0 text-current"
+                className="shrink-0 text-current"
                 size={20}
                 weight="regular"
               />

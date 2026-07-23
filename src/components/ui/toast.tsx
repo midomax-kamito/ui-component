@@ -17,7 +17,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       {...props}
       className={cn(
-        'max-w-full !w-auto !min-h-[56px] !h-auto whitespace-nowrap',
+        'max-w-full w-auto! min-h-[56px]! h-auto! whitespace-nowrap',
         props.className,
       )}
       toastOptions={{
@@ -105,7 +105,7 @@ const toast: React.FC<NotificationProps> = ({
             (loading ? (
               loading
             ) : (
-              <div className="icon flex w-8 h-8 p-1.5 justify-center items-center flex-shrink-0 rounded-lg">
+              <div className="icon flex w-8 h-8 p-1.5 justify-center items-center shrink-0 rounded-lg">
                 {Iicon[type]}
               </div>
             ))}
@@ -143,7 +143,7 @@ const toast: React.FC<NotificationProps> = ({
                 'onClick' in options.action ? (
                   <Button
                     size="sm"
-                    className="flex-shrink-0"
+                    className="shrink-0"
                     onClick={options.action.onClick}
                     style={options.action.actionButtonStyle}
                   >
@@ -169,7 +169,7 @@ const toast: React.FC<NotificationProps> = ({
               shape="circle"
               icon
               variant="neutral"
-              className="flex-shrink-0 w-6 h-6 p-1 text-gray-800 min-h-6 min-w-6"
+              className="shrink-0 w-6 h-6 p-1 text-gray-800 min-h-6 min-w-6"
               onClick={() => sonnerToast.dismiss(t)}
             >
               <X size={24} />

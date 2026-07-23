@@ -175,8 +175,8 @@ const SingleSelect = React.forwardRef<
                 disabled={Boolean(disabled || readOnly)}
                 className={cn(
                   'group font-normal text-sm leading-[21px] text-gray-500 min-h-[36px] h-auto w-full',
-                  'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 px-2 outline-none data-[state=open]:bg-gray-100',
-                  'flex flex-1 min-w-0 flex-row gap-2 items-center w-full rounded-lg hover:z-[2]',
+                  'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 px-2 outline-hidden data-[state=open]:bg-gray-100',
+                  'flex flex-1 min-w-0 flex-row gap-2 items-center w-full rounded-lg hover:z-2',
                   '[&>span]:line-clamp-1',
                   'transition-all duration-300 ease-in bg-inherit',
                   'hover:bg-gray-100',
@@ -193,7 +193,7 @@ const SingleSelect = React.forwardRef<
                 )}
               >
                 {prefixes && (
-                  <div className="flex flex-shrink-0 gap-2">
+                  <div className="flex shrink-0 gap-2">
                     <div className="group-active:text-primary-500 group-disabled:text-gray-400">
                       {prefixes}
                     </div>
@@ -218,7 +218,7 @@ const SingleSelect = React.forwardRef<
                   <X
                     size={14}
                     className={cn(
-                      'flex-shrink-0 opacity-0 text-gray-500',
+                      'shrink-0 opacity-0 text-gray-500',
                       allowClear &&
                         currentItem &&
                         text &&
@@ -230,7 +230,7 @@ const SingleSelect = React.forwardRef<
                 {suffixes ? (
                   <div
                     className={cn(
-                      'flex-shrink-0 text-gray-500 group-active:text-gray-500 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
+                      'shrink-0 text-gray-500 group-active:text-gray-500 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
                       { 'group-disabled:text-gray-400': disabled },
                       { 'group-disabled:text-gray-500': readOnly },
                       {
@@ -245,7 +245,7 @@ const SingleSelect = React.forwardRef<
                   suffixIcon && (
                     <CaretUpDown
                       className={cn(
-                        'flex-shrink-0 text-gray-500 group-active:text-gray-500 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
+                        'shrink-0 text-gray-500 group-active:text-gray-500 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
                         { 'group-disabled:text-gray-400': disabled },
                         { 'group-disabled:text-gray-500': readOnly },
                         {
@@ -260,7 +260,7 @@ const SingleSelect = React.forwardRef<
               </button>
             </PopoverTrigger>
             <PopoverContent
-              className={`bg-white border border-gray-100 rounded-xl z-[100] mt-1 p-0 shadow-c5 min-w-[426px] max-w-[var(--radix-popper-anchor-width)] w-auto overflow-auto pointer-events-auto ${contentClassName}`}
+              className={`bg-white border border-gray-100 rounded-xl z-100 mt-1 p-0 shadow-c5 min-w-[426px] max-w-(--radix-popper-anchor-width) w-auto overflow-auto pointer-events-auto ${contentClassName}`}
               sideOffset={sideOffset ?? -50}
               align={align}
               alignOffset={alignOffset ?? 0}

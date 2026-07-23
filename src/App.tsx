@@ -535,7 +535,7 @@ const FileProgressItem: React.FC<FileProgressItemProps> = ({
   value,
   status,
 }) => (
-  <div className="flex items-center gap-3 p-3 rounded-xl bg-white shadow-sm">
+  <div className="flex items-center gap-3 p-3 rounded-xl bg-white shadow-xs">
     <div className="w-7 h-7 flex items-center justify-center bg-gray-100 rounded-lg">
       {status === 'processing'
         ? statusIcon.processing(value)

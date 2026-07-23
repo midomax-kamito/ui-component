@@ -6,7 +6,7 @@ export const buttonVariants = cva(
     "inline-flex justify-center gap-2 items-center whitespace-nowrap",
     "font-medium transition-colors disabled:cursor-not-allowed",
     "active:ring-0 disabled:bg-opacity-50 disabled:text-opacity-50",
-    "outline-none"
+    "outline-hidden"
   ),
   {
     variants: {

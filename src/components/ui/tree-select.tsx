@@ -221,7 +221,7 @@ const TreeNode: React.FC<TreeNodeProps> = React.forwardRef<HTMLDivElement, TreeN
                                 onClick={(event) => event.stopPropagation()}
                             >
                                 <Checkbox
-                                    className={cn("flex-shrink-0", { "opacity-50": record.isControl })}
+                                    className={cn("shrink-0", { "opacity-50": record.isControl })}
                                     id={`${record.value}`}
                                     checked={record.checked}
                                     disabled={record.disabled}
@@ -234,7 +234,7 @@ const TreeNode: React.FC<TreeNodeProps> = React.forwardRef<HTMLDivElement, TreeN
                     {record.children && record.children.length > 0 && (
                         <Badge
                             variant={checkedCount === 0 ? 'secondary' : 'default'}
-                            className="flex-shrink-0 shadow-none min-w-10 flex justify-center items-start px-0">
+                            className="shrink-0 shadow-none min-w-10 flex justify-center items-start px-0">
                             <span className="text-sm leading-[21px] font-medium text-center">
                                 {checkedCount}/{record.children.length}
                             </span>

@@ -155,7 +155,7 @@ export const InputAction = ({
             <Input
               name="value"
               placeholder={placeholders?.inputValue}
-              className={cn('flex-shrink-0 bg-inherit focus:bg-inherit', {
+              className={cn('shrink-0 bg-inherit focus:bg-inherit', {
                 'border-red-500 hover:ring-0':
                   (errorsState.value && inputValue.trim().length === 0) ||
                   (errorsState.format &&

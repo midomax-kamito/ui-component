@@ -15,7 +15,7 @@ const selectTriggerVariants = cva(
     clsx(
         "group font-normal bg-white border text-sm leading-[21px] text-gray-500",
         "data-[state=open]:text-gray-800 data-[state=open]:border-primary-200",
-        "px-4 outline-none flex w-full items-center justify-between rounded-lg hover:z-[2]",
+        "px-4 outline-hidden flex w-full items-center justify-between rounded-lg hover:z-2",
         "disabled:cursor-not-allowed disabled:ring-0 [&>span]:line-clamp-1 transition-all duration-300 ease-in"
     ),
     {
@@ -71,7 +71,7 @@ const SelectTrigger = React.forwardRef<
                 <XCircle
                     size={20}
                     className={cn(
-                        "flex-shrink-0 text-gray-400 hover:text-gray-700 opacity-0",
+                        "shrink-0 text-gray-400 hover:text-gray-700 opacity-0",
                         allowClear && currentValue && "opacity-100 cursor-pointer"
                     )}
                     onClick={onClear}
@@ -127,7 +127,7 @@ const SelectContent = React.forwardRef<
         <SelectPrimitive.Content
             ref={ref}
             className={cn(
-                "relative z-50 bg-white max-h-96 min-w-[8rem] overflow-hidden rounded-xl border border-gray-100 p-0 shadow-c5 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+                "relative z-50 bg-white max-h-96 min-w-32 overflow-hidden rounded-xl border border-gray-100 p-0 shadow-c5 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
                 position === "popper" &&
                     "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
                 className
@@ -140,7 +140,7 @@ const SelectContent = React.forwardRef<
                 className={cn(
                     "p-4",
                     position === "popper" &&
-                        "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+                        "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width)"
                 )}
             >
                 {children}
@@ -170,8 +170,8 @@ const SelectItem = React.forwardRef<
         <SelectPrimitive.Item
             ref={ref}
             className={cn(
-                "relative aria-selected:bg-primary-500 flex gap-3 items-center rounded-lg p-3 text-sm w-full cursor-default select-none outline-none aria-selected:text-white",
-                "hover:bg-gray-100 focus:bg-gray-100 data-[disabled]:pointer-events-none data-[disabled]:bg-white data-[disabled]:opacity-50",
+                "relative aria-selected:bg-primary-500 flex gap-3 items-center rounded-lg p-3 text-sm w-full cursor-default select-none outline-hidden aria-selected:text-white",
+                "hover:bg-gray-100 focus:bg-gray-100 data-disabled:pointer-events-none data-disabled:bg-white data-disabled:opacity-50",
                 className
             )}
             {...props}

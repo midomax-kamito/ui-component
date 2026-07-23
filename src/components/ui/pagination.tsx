@@ -11,7 +11,7 @@ WrapPagination.displayName = "WrapPagination";
 
 const PaginationContent = React.forwardRef<HTMLUListElement, React.ComponentProps<"ul">>(
     ({ className, ...props }, ref) => (
-        <ul ref={ref} className={cn("flex flex-row items-center [&>*]:-ml-[1px]", className)} {...props} />
+        <ul ref={ref} className={cn("flex flex-row items-center *:-ml-px", className)} {...props} />
     )
 );
 PaginationContent.displayName = "PaginationContent";
@@ -35,8 +35,8 @@ const PaginationLink = ({ className, isActive, size = "md", ...props }: Paginati
                 size: "sm",
             }),
             "rounded-none h-9 min-h-9 p-1 min-w-8 border border-gray-200",
-            isActive ? "!text-white !bg-primary-500 " : "",
-            "text-gray-800 font-medium text-xs hover:bg-gray-50 hover:text-gray-900 active:text-white active:bg-primary-500 !ring-0",
+            isActive ? "text-white! bg-primary-500! " : "",
+            "text-gray-800 font-medium text-xs hover:bg-gray-50 hover:text-gray-900 active:text-white active:bg-primary-500 ring-0!",
             className
         )}
         {...props}

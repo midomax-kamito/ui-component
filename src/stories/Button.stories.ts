@@ -35,7 +35,7 @@ const meta = {
       type: 'string',
     },
     shape: {
-      options: ['rounded', 'circle'],
+      options: ['rounded-sm', 'circle'],
       control: { type: 'select' },
       description: 'Can be set button shape',
       type: 'string',
@@ -50,7 +50,7 @@ const meta = {
       options: [true, false],
       type: 'boolean',
       control: { type: 'boolean' },
-      description: 'Set button outline',
+      description: 'Set button outline-solid',
     },
     disabled: {
       options: [true, false],

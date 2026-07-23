@@ -11,10 +11,10 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        primary: clsx('bg-primary-500/[0.1]', 'border-primary-400'),
-        warning: clsx('bg-yellow-500/[0.1]', 'border-yellow-400'),
-        danger: clsx('bg-red-500/[0.1]', 'border-red-400'),
-        success: clsx('bg-green-500/[0.1]', 'border-green-400'),
+        primary: clsx('bg-primary-500/10', 'border-primary-400'),
+        warning: clsx('bg-yellow-500/10', 'border-yellow-400'),
+        danger: clsx('bg-red-500/10', 'border-red-400'),
+        success: clsx('bg-green-500/10', 'border-green-400'),
       },
     },
     defaultVariants: {

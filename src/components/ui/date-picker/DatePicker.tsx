@@ -24,12 +24,12 @@ const iDatePickerVariants = cva(
     'group rounded-lg px-4 py-2 text-sm flex items-center gap-2 justify-between text-gray-500 bg-white ',
     'hover:ring-2 hover:ring-primary-300 hover:bg-white',
     'active:ring-2 active:ring-primary-300 active:bg-white',
-    'focus-visible:rounded-none focus-visible:border-0 focus-visible:border-none focus-visible:outline-none',
-    'transition-[box-shadow] duration-300 ease-in',
+    'focus-visible:rounded-none focus-visible:border-0 focus-visible:border-none focus-visible:outline-hidden',
+    'transition-shadow duration-300 ease-in',
     '[&_.rc-picker-input]:h-full [&_.rc-picker-input]:min-w-[150px] [&_.rc-picker-input]:gap-2',
     '[&_.rc-picker-clear]:relative [&_.rc-picker-clear]:right-0 [&_.rc-picker-clear]:order-2 [&_.rc-picker-clear]:flex [&_.rc-picker-clear]:items-center',
     '[&_.rc-picker-suffix]:flex [&_.rc-picker-suffix]:order-3 [&_.rc-picker-suffix]:items-center [&_.rc-picker-suffix]:justify-center [&_.rc-picker-suffix]:bg-inherit',
-    '[&_input]:placeholder:text-gray-500 [&_input]:outline-none [&_input]:text-gray-800 [&_input]:min-w-[100px]',
+    '[&_input]:placeholder:text-gray-500 [&_input]:outline-hidden [&_input]:text-gray-800 [&_input]:min-w-[100px]',
   ),
   {
     variants: {
@@ -64,7 +64,7 @@ const iDatePickerVariants = cva(
 const dropDownVariant = cva(
   clsx(
     'shadow-md border border-gray-100 rounded-lg overflow-hidden',
-    '[&_.rc-picker-panel]:bg-white [&_.rc-picker-panel]:min-w-[274px] [&_.rc-picker-panel]:border-none [&_.rc-picker-panel]:outline-none',
+    '[&_.rc-picker-panel]:bg-white [&_.rc-picker-panel]:min-w-[274px] [&_.rc-picker-panel]:border-none [&_.rc-picker-panel]:outline-hidden',
     '[&_.rc-picker-date-panel]:px-2 [&_.rc-picker-date-panel]:py-0 [&_.rc-picker-time-panel]:border-l-gray-200',
     '[&_.rc-picker-content]:w-full [&_.rc-picker-content]:max-h-[250px]',
     '[&_.rc-picker-header]:p-2 [&_.rc-picker-header]:h-10 [&_.rc-picker-header]:flex-shink-0 [&_.rc-picker-header]:items-center [&_.rc-picker-header]:gap-2',
@@ -101,7 +101,7 @@ const IDatePicker = forwardRef(
       dropdownClassName,
       picker = 'date',
       allowClear = {
-        clearIcon: <X size={14} className="flex-shrink-0" />,
+        clearIcon: <X size={14} className="shrink-0" />,
       },
       onChange: onChangeValue,
       value,
@@ -180,7 +180,7 @@ const IDatePicker = forwardRef(
           suffixIcon && (
             <CaretUpDown
               className={cn(
-                'flex-shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500',
+                'shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500',
                 { 'text-gray-700': Boolean(_value) },
               )}
               size={18}
@@ -190,28 +190,28 @@ const IDatePicker = forwardRef(
         superPrevIcon={
           <CaretDoubleLeft
             size={16}
-            className="text-current flex-shrink-0"
+            className="text-current shrink-0"
             weight="regular"
           />
         }
         superNextIcon={
           <CaretDoubleRight
             size={16}
-            className="text-current flex-shrink-0"
+            className="text-current shrink-0"
             weight="regular"
           />
         }
         prevIcon={
           <CaretLeft
             size={16}
-            className="text-current flex-shrink-0"
+            className="text-current shrink-0"
             weight="regular"
           />
         }
         nextIcon={
           <CaretRight
             size={16}
-            className="text-current flex-shrink-0"
+            className="text-current shrink-0"
             weight="regular"
           />
         }

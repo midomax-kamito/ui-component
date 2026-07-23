@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn } from '../../lib';
 
 const spinnerVariants = cva(
-  clsx('flex flex-shrink-0 animate-spinerCircle rounded-full'),
+  clsx('flex shrink-0 animate-spinerCircle rounded-full'),
   {
     variants: {
       variant: {

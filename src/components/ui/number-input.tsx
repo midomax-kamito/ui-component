@@ -145,10 +145,10 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
                 <input
                     type={type}
                     className={cn(
-                        "w-full h-full inline-block bg-transparent outline-none peer",
+                        "w-full h-full inline-block bg-transparent outline-hidden peer",
                         "placeholder:text-gray-500",
                         "disabled:text-gray-400 disabled:placeholder:text-gray-400",
-                        "text-gray-800 focus:text-gray-800 disabled:!ring-0 disabled:ring-transparent disabled:focus:ring-0 disabled:hover:!ring-0"
+                        "text-gray-800 focus:text-gray-800 disabled:ring-0! disabled:ring-transparent disabled:focus:ring-0 disabled:hover:ring-0!"
                     )}
                     placeholder={placeholder}
                     ref={inputRef}
@@ -160,15 +160,15 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
                     //     }
                     // }}
                     // onBlur={(event) => {
-                    //     console.log("blur", event);
+                    //     console.log("blur-sm", event);
                     // }}
                     {...props}
                 />
                 {icon && (
                     <div
                         className={clsx(
-                            "flex flex-none -order-1 text-gray-500 peer-hover:text-gray-500 peer-[:not(:placeholder-shown)]:text-gray-800",
-                            { "!text-gray-400": props.disabled }
+                            "flex flex-none -order-1 text-gray-500 peer-hover:text-gray-500 peer-not-placeholder-shown:text-gray-800",
+                            { "text-gray-400!": props.disabled }
                         )}
                     >
                         {icon}
@@ -179,7 +179,7 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
                     <Button
                         disabled={props.disabled}
                         onClick={minusInput}
-                        className="ring-0 focus:ring-0 focus:bg-gray-100 disabled:!bg-gray-100 disabled:hover:bg-gray-100 disabled:active:bg-gray-100 rounded-none text-xl text-primary-500 border-l border-l-gray-200 disabled:text-gray-700"
+                        className="ring-0 focus:ring-0 focus:bg-gray-100 disabled:bg-gray-100! disabled:hover:bg-gray-100 disabled:active:bg-gray-100 rounded-none text-xl text-primary-500 border-l border-l-gray-200 disabled:text-gray-700"
                         size={size}
                         icon
                         variant="gray"
@@ -190,7 +190,7 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
                     <Button
                         disabled={props.disabled}
                         onClick={plusInput}
-                        className="ring-0 focus:ring-0 focus:bg-gray-100 disabled:!bg-gray-100 disabled:hover:bg-gray-100 disabled:active:bg-gray-100 rounded-none text-xl text-primary-500 border-l border-l-gray-200 disabled:text-gray-700"
+                        className="ring-0 focus:ring-0 focus:bg-gray-100 disabled:bg-gray-100! disabled:hover:bg-gray-100 disabled:active:bg-gray-100 rounded-none text-xl text-primary-500 border-l border-l-gray-200 disabled:text-gray-700"
                         size={size}
                         icon
                         variant="gray"

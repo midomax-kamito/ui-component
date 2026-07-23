@@ -58,7 +58,7 @@ export const AccordionBody: React.FC<AccordionBodyProps> = React.forwardRef<HTML
                     <motion.div
                         className={cn(
                             "m-2 mt-0 overflow-hidden",
-                            "w-[calc(100%_-_16px)] text-gray-800 antialiased text-base leading-6 font-medium",
+                            "w-[calc(100%-16px)] text-gray-800 antialiased text-base leading-6 font-medium",
                             "flex flex-col gap-5",
                             {
                                 "gap-0 border border-gray-200 rounded-xl [&>div:not(:last-child)]:border-b [&>div:not(:last-child)]:border-solid [&>div:not(:last-child)]:border-gray-200":

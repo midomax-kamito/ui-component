@@ -17,8 +17,8 @@ import { OptionItemType } from './mutiple-select';
 const comboboxVariants = cva(
   clsx(
     'group font-normal text-sm leading-[21px] text-gray-500',
-    'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 px-4 outline-none',
-    'flex w-full items-center justify-between rounded-lg hover:z-[2]',
+    'data-[state=open]:text-gray-800 data-[state=open]:border-primary-200 px-4 outline-hidden',
+    'flex w-full items-center justify-between rounded-lg hover:z-2',
     'disabled:cursor-not-allowed [&>span]:line-clamp-1',
     'transition-all duration-300 ease-in bg-white',
     'hover:ring-2 hover:ring-primary-300 active:ring-primary-200',
@@ -250,12 +250,12 @@ const Combobox = React.forwardRef<
                   </span>
                 )}
               </div>
-              <div className="flex flex-row items-center flex-shrink-0 gap-2">
+              <div className="flex flex-row items-center shrink-0 gap-2">
                 {allowClear && (
                   <X
                     size={14}
                     className={cn(
-                      'flex-shrink-0 text-gray-500 opacity-0',
+                      'shrink-0 text-gray-500 opacity-0',
                       allowClear && isHasValue && 'opacity-100 cursor-pointer',
                     )}
                     onClick={onClear}
@@ -264,7 +264,7 @@ const Combobox = React.forwardRef<
                 {suffixes ? (
                   <div
                     className={cn(
-                      'flex-shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
+                      'shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
                       {
                         'group-data-[state=open]:text-gray-700 text-gray-700':
                           isHasValue,
@@ -276,7 +276,7 @@ const Combobox = React.forwardRef<
                 ) : (
                   <CaretUpDown
                     className={cn(
-                      'flex-shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
+                      'shrink-0 text-gray-500 group-active:text-gray-500 group-disabled:text-gray-400 group-placeholder-shown:text-red-500 group-data-[state=open]:text-gray-500',
                       {
                         'group-data-[state=open]:text-gray-700 text-gray-700':
                           isHasValue,
@@ -289,7 +289,7 @@ const Combobox = React.forwardRef<
             </button>
           </PopoverTrigger>
           <PopoverContent
-            className={`bg-white border border-gray-100 z-[100] mt-1 shadow-c5 w-[var(--radix-popper-anchor-width)] overflow-auto pointer-events-auto ${contentClassName}`}
+            className={`bg-white border border-gray-100 z-100 mt-1 shadow-c5 w-(--radix-popper-anchor-width) overflow-auto pointer-events-auto ${contentClassName}`}
             sideOffset={sideOffset ?? -50}
             align={align}
             alignOffset={alignOffset ?? 0}
