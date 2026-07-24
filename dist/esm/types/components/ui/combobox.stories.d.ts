@@ -26,6 +26,7 @@ declare const meta: {
         footer?: React.ReactNode;
         searchInputOption?: {
             icon?: React.ReactNode;
+            /** Không tìm kiếm. */
             placeholder?: string | undefined;
         } | undefined;
         suffixItemLeft?: React.ReactNode;

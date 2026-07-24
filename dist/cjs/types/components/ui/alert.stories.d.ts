@@ -15,7 +15,7 @@ declare const meta: {
         icon?: JSX.Element | undefined;
         iconClose?: boolean | undefined;
         handleClose?: (() => void) | undefined;
-        isVisible?: boolean | undefined; /** Nghịch thử mọi prop bằng bảng Controls bên dưới. */
+        isVisible?: boolean | undefined;
         setIsVisible?: React.Dispatch<React.SetStateAction<boolean>> | undefined;
     } & React.RefAttributes<HTMLDivElement>>;
     parameters: {

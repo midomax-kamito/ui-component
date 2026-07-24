@@ -10,6 +10,7 @@ declare const meta: {
     component: import("react").ForwardRefExoticComponent<{
         value?: string | undefined;
         onChange?: ((value: string) => void) | undefined;
+        /** Tất cả control của DocumentEditor. */
         options: import("./single-select").Options[];
     } & {
         prefixes?: import("react").ReactNode;
