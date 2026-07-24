@@ -1,7 +1,6 @@
 import { Dayjs } from 'dayjs';
 import dayjsGenerateConfig from 'rc-picker/lib/generate/dayjs';
 import enUS from 'rc-picker/lib/locale/en_US';
-import 'rc-picker/assets/index.css';
 import { cn } from '../../../lib';
 import {
   CaretDoubleLeft,

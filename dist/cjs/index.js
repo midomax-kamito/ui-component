@@ -2696,7 +2696,10 @@ const Accordion = ({ open, icon, className, disabled, variant, asChild, animatio
 };
 Accordion.displayName = "Accordion";
 Accordion.Body = AccordionBody;
-Accordion.Header = AccordionHeader;const buttonVariants = cva(clsx("inline-flex justify-center gap-2 items-center whitespace-nowrap", "font-medium transition-colors disabled:cursor-not-allowed", "active:ring-0 disabled:bg-opacity-50 disabled:text-opacity-50", "outline-hidden"), {
+Accordion.Header = AccordionHeader;const buttonVariants = cva(clsx("inline-flex justify-center gap-2 items-center whitespace-nowrap", "font-medium transition-colors disabled:cursor-not-allowed", 
+// v4 removed bg-opacity-*/text-opacity-* utilities; disabled:opacity-50 is the
+// variant-agnostic equivalent (fades every variant's bg + text uniformly).
+"active:ring-0 disabled:opacity-50", "outline-hidden"), {
     variants: {
         variant: {
             primary: clsx("bg-primary-500 text-white", "hover:bg-primary-600", "active:bg-primary-700"),

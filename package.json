@@ -1,6 +1,6 @@
 {
   "name": "ui-components",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -13,6 +13,7 @@
     "build": "bash scripts/build.sh",
     "dev": "bash scripts/dev.sh",
     "prepare": "husky",
+    "postinstall": "patch-package",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "rollup-build": "rollup -c",

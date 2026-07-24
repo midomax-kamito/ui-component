@@ -1,0 +1,32 @@
+diff --git a/node_modules/react-scripts/config/webpack.config.js b/node_modules/react-scripts/config/webpack.config.js
+index e465d8e..8115c95 100644
+--- a/node_modules/react-scripts/config/webpack.config.js
++++ b/node_modules/react-scripts/config/webpack.config.js
+@@ -68,10 +68,15 @@ const imageInlineSizeLimit = parseInt(
+ // Check if TypeScript is setup
+ const useTypeScript = fs.existsSync(paths.appTsConfig);
+ 
+-// Check if Tailwind config exists
+-const useTailwind = fs.existsSync(
+-  path.join(paths.appPath, 'tailwind.config.js')
++// Check if Tailwind is used.
++// v3 ships a tailwind.config.js; v4 is CSS-first and has no config file, so we
++// detect it by the presence of its dedicated PostCSS plugin package.
++const useTailwindV4 = fs.existsSync(
++  path.join(paths.appPath, 'node_modules/@tailwindcss/postcss')
+ );
++const useTailwind =
++  useTailwindV4 ||
++  fs.existsSync(path.join(paths.appPath, 'tailwind.config.js'));
+ 
+ // Get the path to the uncompiled service worker (if it exists).
+ const swSrc = paths.swSrc;
+@@ -159,7 +164,7 @@ module.exports = function (webpackEnv) {
+                   'postcss-normalize',
+                 ]
+               : [
+-                  'tailwindcss',
++                  useTailwindV4 ? '@tailwindcss/postcss' : 'tailwindcss',
+                   'postcss-flexbugs-fixes',
+                   [
+                     'postcss-preset-env',

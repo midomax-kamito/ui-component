@@ -1,3 +1,17 @@
+/*
+  Third-party CSS must be imported HERE, above Tailwind, and into the `vendor`
+  layer. Two rules drive this:
+
+  1. Tailwind v4 emits everything inside cascade layers, and per spec unlayered
+     CSS beats layered CSS regardless of specificity or source order. Vendor CSS
+     left unlayered overrides every Tailwind utility — that is what turned the
+     date pickers pink/green on the v3 -> v4 migration.
+  2. Layer precedence follows FIRST APPEARANCE. A bare `@layer vendor;` ordering
+     statement does not survive minification, so `vendor` must physically appear
+     before Tailwind's own layers rather than being declared up front.
+*/
+@import 'rc-picker/assets/index.css' layer(vendor);
+
 @import 'tailwindcss';
 @import 'tw-animate-css';
 

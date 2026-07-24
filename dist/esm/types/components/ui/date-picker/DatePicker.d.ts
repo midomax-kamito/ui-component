@@ -1,5 +1,4 @@
 import { Dayjs } from 'dayjs';
-import 'rc-picker/assets/index.css';
 import { Locale, PickerRef } from 'rc-picker/lib/interface';
 import React from 'react';
 import { PickerProps } from 'rc-picker';

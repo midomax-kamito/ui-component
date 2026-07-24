@@ -1,5 +1,4 @@
 import { Dayjs } from 'dayjs';
-import 'rc-picker/assets/index.css';
 import { Locale } from 'rc-picker/lib/interface';
 import React from 'react';
 import { RangePickerProps } from 'rc-picker';

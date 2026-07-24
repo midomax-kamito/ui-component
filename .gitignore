@@ -4,12 +4,14 @@
 /node_modules
 /.pnp
 .pnp.js
+.claude/
 
 # testing
 /coverage
 
 # production
 /build
+/storybook-static
 
 # misc
 .DS_Store
