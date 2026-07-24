@@ -9,13 +9,13 @@ cần tự quét lại package bằng Tailwind.
 Cài trực tiếp từ GitHub theo tag (khuyến nghị dùng tag để ổn định):
 
 ```bash
-npm install "github:midomax-kamito/ui-component#v3.0.1"
+npm install "github:midomax-kamito/ui-component#v3.0.3"
 ```
 
 Hoặc trong `package.json` của app:
 
 ```json
-"ui-components": "github:midomax-kamito/ui-component#v3.0.1"
+"ui-components": "github:midomax-kamito/ui-component#v3.0.3"
 ```
 
 ## Sử dụng (QUAN TRỌNG — đọc kỹ nếu dùng Tailwind v4)
@@ -62,8 +62,10 @@ tab **Docs**.
 | `npm run build` | Build thư viện ra `dist/` (rollup) |
 | `npm run rollup-dev` | Build watch mode |
 
-> Lưu ý: dự án patch `react-scripts` (qua `patch-package`) để nhận diện Tailwind v4
-> — patch tự áp lại sau mỗi `npm install` nhờ hook `postinstall`.
+> Lưu ý: dự án patch `react-scripts` (qua `patch-package`) để CRA/Storybook nhận
+> diện Tailwind v4. Patch được áp tự động ngay trước `start` / `storybook` /
+> `build-storybook` (script `apply-patch`) — **không** chạy lúc cài đặt, nên app
+> tiêu thụ không bị ảnh hưởng.
 
 ## Changelog
 

@@ -3,16 +3,23 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/); dự án dùng
 [SemVer](https://semver.org/).
 
-## [3.0.2] - 2026-07-24
+## [3.0.3] - 2026-07-24
 
 ### Fixed
-- **Cài đặt thất bại ở app tiêu thụ** (`'patch-package' is not recognized`): hook
-  `postinstall` ở 3.0.1 chạy `patch-package` — vốn là devDependency, không có ở
-  máy consumer → npm install lỗi (code 1). Nay `postinstall` gọi
-  `scripts/postinstall-patch.js`, tự bỏ qua khi không tìm thấy `patch-package`
-  (tức đang ở app tiêu thụ). Dist build sẵn không cần patch.
+- **Cài đặt vẫn thất bại ở app tiêu thụ** (nối tiếp 3.0.1/3.0.2): bỏ hẳn hook
+  `postinstall`. Patch `react-scripts` (dev-only, cho CRA/Storybook nhận Tailwind
+  v4) nay chỉ chạy ngay trước các script dev `start` / `storybook` /
+  `build-storybook` qua `apply-patch` → app tiêu thụ **không chạy bất cứ lifecycle
+  script nào có thể lỗi**. `dist/` build sẵn không cần patch.
 
-> Consumer nên dùng `#v3.0.2` thay cho `#v3.0.1`.
+> Consumer dùng `#v3.0.3`. Các tag 3.0.1 / 3.0.2 fail khi cài — bỏ qua.
+
+## [3.0.2] - 2026-07-24 (broken — do not use)
+
+### Fixed (không trọn vẹn)
+- Thử guard `postinstall` bằng `scripts/postinstall-patch.js`, nhưng `files:
+  ["dist"]` không ship thư mục `scripts/` → consumer báo `Cannot find module
+  postinstall-patch.js`. Đã thay bằng 3.0.3.
 
 ## [3.0.1] - 2026-07-24
 

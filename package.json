@@ -1,6 +1,6 @@
 {
   "name": "ui-components",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -9,13 +9,13 @@
   ],
   "types": "dist/index.d.ts",
   "scripts": {
-    "start": "react-scripts start",
+    "start": "npm run apply-patch && react-scripts start",
     "build": "bash scripts/build.sh",
     "dev": "bash scripts/dev.sh",
     "prepare": "husky",
-    "postinstall": "node scripts/postinstall-patch.js",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "apply-patch": "node scripts/apply-patches.js",
+    "storybook": "npm run apply-patch && storybook dev -p 6006",
+    "build-storybook": "npm run apply-patch && storybook build",
     "rollup-build": "rollup -c",
     "rollup-dev": "rollup -c -w",
     "lint": "lint && tsc --noEmit"
