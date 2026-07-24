@@ -1,46 +1,70 @@
-# Getting Started with Create React App
+# ui-components
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Thư viện UI component nội bộ (React + TypeScript), style bằng **Tailwind CSS v4**.
+Bundle CSS đã build sẵn được ship trong `dist/` — app tiêu thụ chỉ cần import, không
+cần tự quét lại package bằng Tailwind.
 
-## Available Scripts
+## Cài đặt
 
-In the project directory, you can run:
+Cài trực tiếp từ GitHub theo tag (khuyến nghị dùng tag để ổn định):
 
-### `npm start`
+```bash
+npm install "github:midomax-kamito/ui-component#v3.0.1"
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Hoặc trong `package.json` của app:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```json
+"ui-components": "github:midomax-kamito/ui-component#v3.0.1"
+```
 
-### `npm test`
+## Sử dụng (QUAN TRỌNG — đọc kỹ nếu dùng Tailwind v4)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`ui-components@3.x` là **breaking change**: consumer **bắt buộc** dùng Tailwind CSS v4.
 
-### `npm run build`
+**1. Import CSS đã build sẵn một lần ở root app** (vd `layout.tsx` / `_app.tsx` / `main.tsx`):
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```ts
+import 'ui-components/dist/esm/index.css';
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**2. KHÔNG để Tailwind của app quét lại package này.** Đừng thêm
+`node_modules/ui-components` vào `@source` / `content` glob của bạn — CSS đã nằm sẵn
+trong dist. Quét lại sẽ emit trùng và có thể phá vỡ thứ tự cascade layer.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**3. Dùng component:**
 
-### `npm run eject`
+```tsx
+import { Button, Dialog, DatePicker } from 'ui-components';
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+export default function Example() {
+  return <Button variant="primary">Xin chào</Button>;
+}
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Khám phá component (Storybook)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Mỗi component có story cơ bản (biến thể + demo tương tác + mô tả). Chạy:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run storybook   # http://localhost:6006
+```
 
-## Learn More
+Sidebar → chọn component → xem render, chỉnh props ở tab **Controls**, đọc mô tả ở
+tab **Docs**.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Phát triển
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Lệnh | Tác dụng |
+|------|----------|
+| `npm start` | Chạy trang demo (`src/App.tsx`) tại http://localhost:3000 |
+| `npm run storybook` | Mở Storybook |
+| `npm run build` | Build thư viện ra `dist/` (rollup) |
+| `npm run rollup-dev` | Build watch mode |
+
+> Lưu ý: dự án patch `react-scripts` (qua `patch-package`) để nhận diện Tailwind v4
+> — patch tự áp lại sau mỗi `npm install` nhờ hook `postinstall`.
+
+## Changelog
+
+Xem [CHANGELOG.md](./CHANGELOG.md).
