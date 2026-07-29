@@ -3969,7 +3969,17 @@ PaginationItem.displayName = "PaginationItem";
 const PaginationLink = ({ className, isActive, size = "md", ...props }) => (jsxRuntime.jsx("button", { "aria-current": isActive ? "page" : undefined, className: cn(buttonVariants({
         variant: isActive ? "primary" : "neutral",
         size: "sm",
-    }), "rounded-none h-9 min-h-9 p-1 min-w-8 border border-gray-200", isActive ? "text-white! bg-primary-500! " : "", "text-gray-800 font-medium text-xs hover:bg-gray-50 hover:text-gray-900 active:text-white active:bg-primary-500 ring-0!", className), ...props }));
+    }), "rounded-none h-9 min-h-9 p-1 min-w-8 border border-gray-200 font-medium text-xs ring-0!", 
+    // Hai nhánh loại trừ nhau, thay vì chồng đè lên nhau. Trước đây nhánh
+    // isActive (`text-white!`) đứng TRƯỚC một chuỗi `text-gray-800` vô
+    // điều kiện: cn() là twMerge nên trong cùng nhóm nó giữ class ĐỨNG SAU,
+    // và dấu `!` không cứu được vì tailwind-merge v2 chỉ hiểu important
+    // dạng tiền tố (`!text-white`), không hiểu hậu tố của Tailwind v4.
+    // Số trang hiện tại vì thế ăn `text-gray-800` trên nền `bg-primary-500`
+    // — chỉ 1.34:1 sau khi bảng màu đổi sang navy, gần như không đọc được.
+    isActive
+        ? "bg-primary-500 text-white hover:bg-primary-600 hover:text-white"
+        : "text-gray-800 hover:bg-gray-50 hover:text-gray-900 active:bg-primary-500 active:text-white", className), ...props }));
 PaginationLink.displayName = "PaginationLink";
 const PaginationPrevious = ({ className, children, ...props }) => (jsxRuntime.jsx(PaginationLink, { "aria-label": "Go to previous page", className: cn("text-sm leading-[21px] first:rounded-s-lg min-w-11 disabled:text-gray-400 px-3", className), ...props, children: children }));
 PaginationPrevious.displayName = "PaginationPrevious";

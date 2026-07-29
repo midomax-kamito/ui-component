@@ -3,6 +3,26 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/); dự án dùng
 [SemVer](https://semver.org/).
 
+## [3.0.5] - 2026-07-29
+
+### Fixed
+- **Số trang đang chọn của Pagination gần như không đọc được**: ô active hiển thị
+  chữ `text-gray-800` trên nền `bg-primary-500` — chỉ 1.34:1.
+
+  Nguyên nhân là thứ tự class chứ không phải màu. Trong `PaginationLink`, nhánh
+  `isActive` (`text-white!`) được đặt **trước** một chuỗi `text-gray-800` vô điều
+  kiện. `cn()` là `twMerge`, trong cùng một nhóm nó giữ class **đứng sau**, nên
+  `text-gray-800` nuốt mất `text-white!`. Dấu `!` không cứu được: dự án dùng
+  tailwind-merge v2, vốn chỉ hiểu important dạng tiền tố (`!text-white`) chứ không
+  hiểu hậu tố của Tailwind v4 (`text-white!`) — nó chuẩn hoá dấu `!` đi rồi gộp
+  hai class vào cùng nhóm.
+
+  Lỗi này có từ trước 3.0.4: với thang `blue` cũ thì `text-gray-800` trên
+  `#3B82F6` được 4.23:1 nên chỉ hơi khó nhìn, còn trên navy `#21317F` thì lộ hẳn.
+  Nay hai nhánh active/inactive loại trừ nhau thay vì chồng đè, nên không còn phụ
+  thuộc vào thứ tự merge: ô active là chữ trắng trên `primary-500` (11.60:1) và
+  giữ trắng cả khi hover.
+
 ## [3.0.4] - 2026-07-29
 
 ### Changed
