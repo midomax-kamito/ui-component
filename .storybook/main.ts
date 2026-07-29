@@ -7,9 +7,8 @@ const config: StorybookConfig = {
         "@storybook/addon-onboarding",
         "@storybook/addon-links",
         "@storybook/addon-essentials",
-        "@chromatic-com/storybook",
         "@storybook/addon-interactions",
-        "@storybook/react",
+        "@storybook/react"
     ],
     framework: {
         name: "@storybook/react-webpack5",

@@ -566,7 +566,7 @@ const CircularProgressIcon: React.FC<CircularProgressIconProps> = ({
     <svg width={size} height={size} className="transform -rotate-90">
       {/* Vòng nền xám */}
       <circle
-        stroke="#E5E7EB" // gray-200
+        className="stroke-gray-200"
         fill="transparent"
         strokeWidth={strokeWidth}
         r={radius}
@@ -575,7 +575,7 @@ const CircularProgressIcon: React.FC<CircularProgressIconProps> = ({
       />
       {/* Vòng màu xanh dần theo tiến trình */}
       <circle
-        stroke="#3B82F6" // blue-500 (tailwind primary)
+        className="stroke-primary-500"
         fill="transparent"
         strokeWidth={strokeWidth}
         strokeLinecap="round"

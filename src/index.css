@@ -150,6 +150,35 @@
   --color-purple-900: rgb(var(--purple-900));
   --color-purple-950: rgb(var(--purple-950));
 
+  /*
+    Semantic aliases inherited from shadcn/ui. The components were ported from
+    shadcn but these names were never defined against the primitive scales
+    above, so `bg-background`, `text-muted-foreground`, `bg-accent` and friends
+    compiled to nothing at all — Sheet rendered with no panel background, and 14
+    other components were silently missing surfaces, borders and muted text.
+
+    Define them here rather than rewriting the ~96 call sites: one place to
+    retheme, and consumers can override the primitives underneath.
+  */
+  --color-background: #fff;
+  --color-foreground: rgb(var(--gray-900));
+  --color-muted: rgb(var(--gray-100));
+  --color-muted-foreground: rgb(var(--gray-500));
+  --color-popover: #fff;
+  --color-popover-foreground: rgb(var(--gray-900));
+  --color-card: #fff;
+  --color-card-foreground: rgb(var(--gray-900));
+  --color-accent: rgb(var(--gray-100));
+  --color-accent-foreground: rgb(var(--gray-900));
+  --color-secondary: rgb(var(--gray-100));
+  --color-secondary-foreground: rgb(var(--gray-900));
+  --color-destructive: rgb(var(--red-500));
+  --color-destructive-foreground: #fff;
+  --color-primary-foreground: #fff;
+  --color-border: rgb(var(--gray-200));
+  --color-input: rgb(var(--gray-300));
+  --color-ring: rgb(var(--primary-500));
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-animate-spin-slow: spinner 1s infinite;
@@ -226,17 +255,31 @@
 
 @layer base {
     :root {
-        --primary-50: 239 246 255; /* #EFF6FF */
-        --primary-100: 219 234 254; /* #DBEAFE */
-        --primary-200: 191 219 254; /* #BFDBFE */
-        --primary-300: 147 197 253; /* #93C5FD */
-        --primary-400: 96 165 250; /* #60A5FA */
-        --primary-500: 59 130 246; /* #3B82F6 */
-        --primary-600: 37 99 235; /* #2563EB */
-        --primary-700: 29 78 216; /* #1D4ED8 */
-        --primary-800: 30 64 175; /* #1E40AF */
-        --primary-900: 30 58 138; /* #1E3A8A */
-        --primary-950: 23 37 84; /* #172554 */
+        /*
+          Brand palette: Midomax "Athens". The brand anchor is mdx-5 (#21317F)
+          and maps to --primary-500, which keeps the existing 500 -> 600 -> 700
+          hover/active direction working unchanged.
+
+          Athens ships 9 swatches against this scale's 11 steps, and its light
+          swatches (mdx-1/2 at 37%/28% saturation) are muted enough to read as
+          grey next to the zinc `--gray-*` scale — `hover:bg-primary-50` would
+          have been invisible. So 500-900 use Athens verbatim, while 50-400 are
+          re-blended at the brand hue (~230deg): each keeps its Athens swatch's
+          LIGHTNESS but raises saturation until it is unmistakably blue
+          (dE76 vs the neighbouring grey >= 6). 50 and 950 have no Athens
+          source and are derived.
+        */
+        --primary-50: 240 242 255; /* #F0F2FF - derived */
+        --primary-100: 225 230 253; /* #E1E6FD - mdx-1 re-blended */
+        --primary-200: 174 185 241; /* #AEB9F1 - mdx-2 re-blended */
+        --primary-300: 117 134 209; /* #7586D1 - mdx-3 re-blended */
+        --primary-400: 60 84 179; /* #3C54B3 - mdx-4 re-blended */
+        --primary-500: 33 49 127; /* #21317F - mdx-5 (brand) */
+        --primary-600: 28 41 107; /* #1C296B - mdx-6 */
+        --primary-700: 23 33 88; /* #172158 - mdx-7 */
+        --primary-800: 18 26 69; /* #121A45 - mdx-8 */
+        --primary-900: 13 18 49; /* #0D1231 - mdx-9 */
+        --primary-950: 10 14 36; /* #0A0E24 - derived */
         --gray-50: 250 250 250; /* #FAFAFA */
         --gray-100: 244 244 245; /* #F4F4F5 */
         --gray-200: 228 228 231; /* #E4E4E7 */
@@ -370,7 +413,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .spinner::before,
 .spinner::after {
-    --c: radial-gradient(farthest-side, rgba(12, 72, 237, 0.83) 92%, #0000);
+    /* Token-driven so the spinner follows a consumer's brand override. The
+       previous literal was #0C48ED, a shade darker and more saturated than the
+       brand step, so it maps to --primary-600 rather than --primary-500. */
+    --c: radial-gradient(farthest-side, rgb(var(--primary-600) / 0.83) 92%, #0000);
     content: "";
     grid-area: 1/1;
     background:

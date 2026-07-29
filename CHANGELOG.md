@@ -3,6 +3,56 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/); dự án dùng
 [SemVer](https://semver.org/).
 
+## [3.0.4] - 2026-07-29
+
+### Changed
+- **Bảng màu chủ đạo đổi sang Midomax "Athens"** (navy) thay cho thang `blue` của
+  Tailwind. Neo thương hiệu là `mdx-5` `#21317F` → `--primary-500`, giữ nguyên
+  chiều `500 → 600 → 700` nên logic hover/active của mọi component không đổi.
+  Athens có 9 bậc trên thang 11 bậc: `500-900` dùng nguyên bản `mdx-5…mdx-9`,
+  còn `50-400` được pha lại tại hue thương hiệu (~230°) — giữ đúng lightness của
+  swatch Athens tương ứng nhưng nâng saturation, vì `mdx-1`/`mdx-2` (37%/28%)
+  quá nhạt nên đọc ra xám cạnh thang `--gray-*` (zinc) và `hover:bg-primary-50`
+  gần như vô hình. `50` và `950` không có nguồn Athens nên được nội suy.
+  Khoảng cách nhỏ nhất so với sắc xám liền kề là dE76 6.2 (ngưỡng phân biệt rõ: 5).
+
+  Kèm theo là cải thiện tương phản: chữ trắng trên `bg-primary-500` từ 3.68:1
+  (**fail** WCAG AA) lên 11.60:1, `text-primary-500` trên nền trắng tương tự, và
+  focus ring `ring-primary-300` từ 1.80:1 (**fail** SC 1.4.11) lên 3.45:1.
+
+  Lưu ý: phản hồi hover yếu hơn trước — dE76 giữa `500` và `600` giảm từ 19.0
+  xuống 7.8 do ba sắc navy nằm sát nhau ở vùng tối. Vẫn trên ngưỡng nhận biết,
+  nhưng nếu muốn nảy như cũ thì đổi `hover:bg-primary-600` thành
+  `hover:bg-primary-400` (dE76 16.7).
+
+### Added
+- **18 token semantic của shadcn/ui** vào `@theme`: `background`, `foreground`,
+  `muted`, `muted-foreground`, `popover(-foreground)`, `card(-foreground)`,
+  `accent(-foreground)`, `secondary(-foreground)`, `destructive(-foreground)`,
+  `primary-foreground`, `border`, `input`, `ring` — map lên các thang nguyên thủy
+  sẵn có.
+
+### Fixed
+- **Sheet không có nền, cùng 14 component khác thiếu bề mặt/viền/chữ mờ**: các
+  component được port từ shadcn/ui dùng `bg-background`, `text-muted-foreground`,
+  `bg-accent`… nhưng những tên này chưa bao giờ được định nghĩa, nên Tailwind
+  không sinh ra CSS nào — 96 lượt dùng trên 15 component đều là class chết. Đã
+  khắc phục bằng khối token semantic ở trên thay vì sửa từng call site.
+  Component ảnh hưởng: badge, card, command, input-action, drawer, dropdown-menu,
+  menubar, radio-group, select, separator, sheet, skeleton, switch, table, tabs.
+- **Ô "hôm nay" của DatePicker không đọc được**: `bg-primary-200` + chữ trắng cho
+  tương phản ~1.9:1. Đổi sang `bg-primary-100` + `text-primary-700` (~12:1). Ô
+  được chọn vẫn là chữ trắng trên `bg-primary-500`.
+- **Spinner không đổi màu theo brand**: literal `rgba(12, 72, 237, 0.83)` nay là
+  `rgb(var(--primary-600) / 0.83)`, nên consumer override được. Dùng `600` vì
+  literal cũ (`#0C48ED`) đậm hơn bậc thương hiệu một nấc.
+- Thay các mã màu hardcode còn sót bằng token: viền cột time-panel của DatePicker
+  (`#e4e4e7` → `var(--color-gray-200)`) và hai vòng tròn progress trong app demo.
+
+### Removed
+- Addon `@chromatic-com/storybook` — đã cài nhưng chưa từng đấu nối (không CI,
+  không project token, không script publish). Storybook build không đổi.
+
 ## [3.0.3] - 2026-07-24
 
 ### Fixed
