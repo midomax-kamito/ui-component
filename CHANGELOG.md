@@ -3,6 +3,53 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/); dự án dùng
 [SemVer](https://semver.org/).
 
+## [3.1.0] - 2026-08-29
+
+### Added
+- **Móc đổi brand `--brand-primary-*` / `--brand-red-*`**: consumer đổi được bảng
+  màu chủ đạo và bảng destructive mà không phải giành quyền khai `--primary-*`
+  với library.
+
+  Trước đây library khai `--primary-500: 33 49 127` thẳng trong `@layer base`.
+  App muốn đổi thì phải khai đè, mà thắng hay thua lại do thứ tự cascade layer —
+  vốn phụ thuộc cách app nhúng `index.css`. Bên qcheck bundle bị bọc vào
+  `@layer components` để chặn `.flex` của library đè utility responsive của app,
+  hệ quả là `components.base` của library vượt `@layer base` của app; app phải
+  khai palette **unlayered** mới giành lại được, tức nhân bản cả 121 biến màu rồi
+  canh chúng khỏi lệch bằng một test riêng.
+
+  Nay library khai `--primary-500: var(--brand-primary-500, 33 49 127)`. Library
+  vẫn thắng cascade y như cũ, nhưng **giá trị** thì resolve qua biến của app. App
+  chỉ cần khai `--brand-primary-*` ở bất kỳ layer nào — không còn cuộc đua layer
+  nào để thua, và không còn gì để nhân bản.
+
+  Chỉ hai thang mang ngữ nghĩa thương hiệu mới có móc. `gray/pink/orange/yellow/
+  green/teal/sky/indigo/purple` giữ nguyên giá trị cứng.
+
+- **Token `--primary-solid` / `-hover` / `-active`** cho nền đặc của variant
+  `primary`, mặc định resolve ra đúng bậc 500/600/700 như cũ.
+
+  Độ tương phản của nút phụ thuộc độ sáng của brand: navy `#21317F` cho chữ trắng
+  11.60:1, nhưng một brand đỏ như Kamito `#EC1E24` chỉ được 4.40:1 — trượt ngưỡng
+  WCAG AA 4.5:1 ở cỡ chữ 14px mà `size=md` đang dùng. Có token này thì consumer
+  dời cả bậc thang nút xuống một nấc (600/700/800) để đạt AA mà `--primary-500`
+  vẫn đúng là màu thương hiệu, không phải nói dối về brand.
+
+### Changed
+- `Button` variant `primary` dùng `bg-primary-solid` thay cho `bg-primary-500`
+  (tương tự hover/active). **Không đổi hiển thị** với consumer không khai token —
+  fallback trỏ về đúng ba bậc cũ. `tailwind-merge` v2.6 xếp `bg-primary-solid`
+  cùng nhóm với `bg-primary-500`, nên nhánh `outline` vẫn ghi đè đúng như trước.
+
+### Notes
+- Không phá tương thích: consumer không khai gì thì mọi màu ra y hệt 3.0.5.
+- Consumer đang khai đè `--primary-*` bằng cách unlayered (qcheck 3.0.5) vẫn chạy
+  đúng — khai đè đó thắng, và nó đang đặt chính giá trị Athens. Chuyển sang
+  `--brand-primary-*` được thì gọn hơn, nhưng không bắt buộc trong bản này.
+- `Button` variant `danger` vẫn là `bg-red-500` + chữ trắng = 3.76:1, **trượt AA
+  từ trước bản này**. Chưa sửa vì sửa là đổi hiển thị của consumer đang chạy —
+  cần quyết định riêng. Consumer nào cần AA ngay thì khai `--brand-red-*` sẫm hơn.
+
 ## [3.0.5] - 2026-07-29
 
 ### Fixed

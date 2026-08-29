@@ -2702,7 +2702,11 @@ Accordion.Header = AccordionHeader;const buttonVariants = cva(clsx("inline-flex 
 "active:ring-0 disabled:opacity-50", "outline-hidden"), {
     variants: {
         variant: {
-            primary: clsx("bg-primary-500 text-white", "hover:bg-primary-600", "active:bg-primary-700"),
+            // Nền đặc đi qua token `primary-solid`, không phải bậc thang trực tiếp.
+            // Mặc định vẫn resolve ra đúng 500/600/700 nên navy không đổi; consumer
+            // có brand sáng màu thì dời cả ba bậc một lượt để giữ AA. Lý do đầy đủ
+            // ở khối `--color-primary-solid` trong src/index.css.
+            primary: clsx("bg-primary-solid text-white", "hover:bg-primary-solid-hover", "active:bg-primary-solid-active"),
             secondary: clsx("bg-secondary", "hover:bg-gray-200", "focus-visible:bg-gray-100 focus-visible:ring-gray-200", "active:bg-gray-300"),
             neutral: clsx("bg-white text-primary-500"),
             success: clsx("bg-green-500 text-white", "hover:bg-green-600", "focus-visible:bg-green-500 focus-visible:ring-green-200", "active:bg-green-700"),

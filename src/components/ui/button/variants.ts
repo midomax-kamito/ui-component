@@ -13,10 +13,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Nền đặc đi qua token `primary-solid`, không phải bậc thang trực tiếp.
+        // Mặc định vẫn resolve ra đúng 500/600/700 nên navy không đổi; consumer
+        // có brand sáng màu thì dời cả ba bậc một lượt để giữ AA. Lý do đầy đủ
+        // ở khối `--color-primary-solid` trong src/index.css.
         primary: clsx(
-          "bg-primary-500 text-white",
-          "hover:bg-primary-600",
-          "active:bg-primary-700"
+          "bg-primary-solid text-white",
+          "hover:bg-primary-solid-hover",
+          "active:bg-primary-solid-active"
         ),
         secondary: clsx(
           "bg-secondary",

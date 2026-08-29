@@ -179,6 +179,26 @@
   --color-input: rgb(var(--gray-300));
   --color-ring: rgb(var(--primary-500));
 
+  /*
+    Nền đặc (filled) của hành động primary. Mặc định đúng bậc thang 500/600/700
+    như <= 3.0.5 — không đổi một pixel nào với consumer đang chạy.
+
+    Tách thành token riêng vì độ tương phản của nút phụ thuộc vào ĐỘ SÁNG của
+    brand, mà brand thì mỗi consumer một khác. Navy Midomax `#21317F` cho chữ
+    trắng 11.60:1, thoải mái. Đỏ Kamito `#EC1E24` chỉ được 4.40:1 — trượt ngưỡng
+    WCAG AA 4.5:1 cho cỡ chữ 14px mà `size=md` đang dùng. Bậc 600 của thang đó
+    (`#C9181D`) đạt 5.78:1.
+
+    Có token này thì consumer dời được cả bậc thang nút xuống một nấc mà KHÔNG
+    phải nói dối về brand: `--primary-500` vẫn đúng là màu thương hiệu.
+      :root { --primary-solid: var(--primary-600);
+              --primary-solid-hover: var(--primary-700);
+              --primary-solid-active: var(--primary-800); }
+  */
+  --color-primary-solid: rgb(var(--primary-solid, var(--primary-500)));
+  --color-primary-solid-hover: rgb(var(--primary-solid-hover, var(--primary-600)));
+  --color-primary-solid-active: rgb(var(--primary-solid-active, var(--primary-700)));
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-animate-spin-slow: spinner 1s infinite;
@@ -268,18 +288,35 @@
           LIGHTNESS but raises saturation until it is unmistakably blue
           (dE76 vs the neighbouring grey >= 6). 50 and 950 have no Athens
           source and are derived.
+
+          `var(--brand-*, <Athens>)` là ĐIỂM MÓC ĐỔI BRAND, đừng rút gọn thành
+          giá trị thẳng. Consumer nào cũng đọc `--primary-500` qua `@theme` ở
+          trên, nên trước 3.1.0 muốn đổi brand thì phải giành quyền khai
+          `--primary-500` — mà giành được hay không lại do thứ tự cascade layer
+          quyết định, và layer thì phụ thuộc cách consumer nhúng file này (xem
+          `wrap-vendor-css.mjs` bên qcheck). App phải khai unlayered mới thắng,
+          nghĩa là nhân bản cả 121 biến rồi canh chúng khỏi lệch bằng test.
+
+          Đảo chiều thì hết: library vẫn khai `--primary-500` và vẫn thắng
+          cascade như cũ, nhưng GIÁ TRỊ thì resolve qua biến của app. App chỉ
+          khai `--brand-primary-*` ở BẤT KỲ layer nào — không còn cuộc đua layer
+          nào để thua. Không khai gì thì fallback ra Athens, y hệt <= 3.0.5.
+
+          Chỉ `--primary-*` và `--red-*` có móc này: đó là hai thang mang ngữ
+          nghĩa thương hiệu (chủ đạo / destructive). Các thang còn lại là màu
+          tiện ích, chưa ai cần đổi — thêm móc cho chúng là YAGNI.
         */
-        --primary-50: 240 242 255; /* #F0F2FF - derived */
-        --primary-100: 225 230 253; /* #E1E6FD - mdx-1 re-blended */
-        --primary-200: 174 185 241; /* #AEB9F1 - mdx-2 re-blended */
-        --primary-300: 117 134 209; /* #7586D1 - mdx-3 re-blended */
-        --primary-400: 60 84 179; /* #3C54B3 - mdx-4 re-blended */
-        --primary-500: 33 49 127; /* #21317F - mdx-5 (brand) */
-        --primary-600: 28 41 107; /* #1C296B - mdx-6 */
-        --primary-700: 23 33 88; /* #172158 - mdx-7 */
-        --primary-800: 18 26 69; /* #121A45 - mdx-8 */
-        --primary-900: 13 18 49; /* #0D1231 - mdx-9 */
-        --primary-950: 10 14 36; /* #0A0E24 - derived */
+        --primary-50: var(--brand-primary-50, 240 242 255); /* #F0F2FF - derived */
+        --primary-100: var(--brand-primary-100, 225 230 253); /* #E1E6FD - mdx-1 re-blended */
+        --primary-200: var(--brand-primary-200, 174 185 241); /* #AEB9F1 - mdx-2 re-blended */
+        --primary-300: var(--brand-primary-300, 117 134 209); /* #7586D1 - mdx-3 re-blended */
+        --primary-400: var(--brand-primary-400, 60 84 179); /* #3C54B3 - mdx-4 re-blended */
+        --primary-500: var(--brand-primary-500, 33 49 127); /* #21317F - mdx-5 (brand) */
+        --primary-600: var(--brand-primary-600, 28 41 107); /* #1C296B - mdx-6 */
+        --primary-700: var(--brand-primary-700, 23 33 88); /* #172158 - mdx-7 */
+        --primary-800: var(--brand-primary-800, 18 26 69); /* #121A45 - mdx-8 */
+        --primary-900: var(--brand-primary-900, 13 18 49); /* #0D1231 - mdx-9 */
+        --primary-950: var(--brand-primary-950, 10 14 36); /* #0A0E24 - derived */
         --gray-50: 250 250 250; /* #FAFAFA */
         --gray-100: 244 244 245; /* #F4F4F5 */
         --gray-200: 228 228 231; /* #E4E4E7 */
@@ -291,17 +328,21 @@
         --gray-800: 39 39 42; /* #27272A */
         --gray-900: 24 24 27; /* #18181B */
         --gray-950: 9 9 11; /* #09090B */
-        --red-50: 254 242 242; /* #FEF2F2 */
-        --red-100: 254 226 226; /* #FEE2E2 */
-        --red-200: 254 202 202; /* #FECACA */
-        --red-300: 252 165 165; /* #FCA5A5 */
-        --red-400: 248 113 113; /* #F87171 */
-        --red-500: 239 68 68; /* #EF4444 */
-        --red-600: 220 38 38; /* #DC2626 */
-        --red-700: 185 28 28; /* #B91C1C */
-        --red-800: 153 27 27; /* #991B1B */
-        --red-900: 127 29 29; /* #7F1D1D */
-        --red-950: 69 10 10; /* #450A0A */
+        /* Thang destructive. Có móc `--brand-red-*` vì consumer nào lấy brand
+           màu đỏ thì `red-500` sẽ gần trùng hue với `primary-500`, làm nút
+           "Xoá" không phân biệt nổi với nút "Lưu" — khi đó phải dời destructive
+           sang hue khác. Xem ghi chú ở khối `--primary-*`. */
+        --red-50: var(--brand-red-50, 254 242 242); /* #FEF2F2 */
+        --red-100: var(--brand-red-100, 254 226 226); /* #FEE2E2 */
+        --red-200: var(--brand-red-200, 254 202 202); /* #FECACA */
+        --red-300: var(--brand-red-300, 252 165 165); /* #FCA5A5 */
+        --red-400: var(--brand-red-400, 248 113 113); /* #F87171 */
+        --red-500: var(--brand-red-500, 239 68 68); /* #EF4444 */
+        --red-600: var(--brand-red-600, 220 38 38); /* #DC2626 */
+        --red-700: var(--brand-red-700, 185 28 28); /* #B91C1C */
+        --red-800: var(--brand-red-800, 153 27 27); /* #991B1B */
+        --red-900: var(--brand-red-900, 127 29 29); /* #7F1D1D */
+        --red-950: var(--brand-red-950, 69 10 10); /* #450A0A */
         --pink-50: 253 242 248; /* #FDF2F8 */
         --pink-100: 252 231 243; /* #FCE7F3 */
         --pink-200: 251 207 232; /* #FBCFE8 */
