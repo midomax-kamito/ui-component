@@ -96,7 +96,21 @@ export default [
           'class-variance-authority',
           'tailwind-merge',
           'deepmerge',
-          'merge-refs'
+          'merge-refs',
+          /*
+           * `@phosphor-icons/react` PHẢI bundle, không được externalize.
+           *
+           * Package đó đóng gói sai: khai `"type": "module"` nhưng entry CJS lại đặt tên
+           * `dist/index.cjs.js`. Node thấy đuôi `.js` dưới `type: module` là đọc như ESM
+           * rồi nổ `exports is not defined`. Hệ quả: bản CJS của chúng ta `require()` một
+           * package ESM-only, nên consumer nào resolve vào `dist/cjs/index.js` là build đỏ
+           * — Next Pages Router dính, App Router thì không vì nó lấy nhánh ESM.
+           *
+           * Bundle vào thì lỗi đuôi file kia không còn được phân giải lúc chạy nữa. Chỉ
+           * các icon thực dùng bị kéo theo (rollup tree-shake từ nhánh ESM), không phải
+           * cả bộ. Gỡ ra được khi upstream đổi đuôi thành `.cjs`.
+           */
+          '@phosphor-icons'
         ];
         return !keepBundled.some(lib => id.includes(lib));
       }

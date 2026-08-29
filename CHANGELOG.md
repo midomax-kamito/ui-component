@@ -3,6 +3,25 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/); dự án dùng
 [SemVer](https://semver.org/).
 
+## [3.1.1] - 2026-08-29
+
+### Fixed
+- **Bản CJS làm consumer build đỏ với `exports is not defined in ES module scope`.**
+
+  `@phosphor-icons/react` đóng gói sai: khai `"type": "module"` nhưng entry CJS lại đặt
+  tên `dist/index.cjs.js`. Node thấy đuôi `.js` dưới `type: module` là parse như ESM rồi
+  nổ ngay. Rollup của chúng ta externalize package đó, nên `dist/cjs/index.js` đi
+  `require()` một package ESM-only — consumer nào resolve vào nhánh CJS là gãy.
+
+  Next App Router lấy nhánh ESM nên qcheck không dính; Next Pages Router lấy nhánh CJS
+  nên identity-kamito đỏ ngay ở bước collect page data. Đặt `transpilePackages` phía app
+  cũng không cứu: webpack đổi sang báo *"ESM packages need to be imported"*.
+
+  Nay bundle thẳng `@phosphor-icons/*` vào dist thay vì externalize, nên cái đuôi file sai
+  kia không còn được phân giải lúc chạy nữa. Chỉ các icon thực dùng bị kéo theo
+  (tree-shake từ nhánh ESM); dist tăng 244KB → 330KB (CJS) / 320KB (ESM). Gỡ lại được khi
+  upstream đổi đuôi thành `.cjs`.
+
 ## [3.1.0] - 2026-08-29
 
 ### Added
